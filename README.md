@@ -17,6 +17,13 @@ npm run dev
 O Vite exibirá o endereço local do site. As páginas disponíveis incluem
 `/projetos.html`, `/escritorio.html`, `/midia.html` e `/contato.html`.
 
+As fotos de demonstração ficam em `public/assets/images/`. São imagens
+ilustrativas de arquitetura e interiores, não necessariamente obras do Sabino.
+Substitua-as por imagens autorizadas dos projetos antes de publicar o site.
+Os arquivos usados são `hero.jpg`, `projeto-01.jpg` a `projeto-06.jpg`,
+`sobre.jpg` e `contato.jpg`. As imagens foram obtidas no Unsplash e seguem
+a [licença do Unsplash](https://unsplash.com/license).
+
 ## Build de produção
 
 ```bash

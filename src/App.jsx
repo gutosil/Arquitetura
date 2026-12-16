@@ -2,21 +2,21 @@ import React, { useEffect, useState } from "react";
 import { Link, NavLink, Route, Routes, useLocation } from "react-router-dom";
 
 const projects = [
-  { title: "Residência contemporânea", category: "Residencial" },
-  { title: "Edifício institucional", category: "Institucional" },
-  { title: "Casa de campo", category: "Residencial" },
-  { title: "Espaço cultural", category: "Cultural" },
-  { title: "Projeto urbano", category: "Urbanismo" },
-  { title: "Interiores", category: "Interiores" },
+  { title: "Residência contemporânea", category: "Residencial", image: "projeto-01.jpg" },
+  { title: "Edifício institucional", category: "Institucional", image: "projeto-02.jpg" },
+  { title: "Casa de campo", category: "Residencial", image: "projeto-03.jpg" },
+  { title: "Espaço cultural", category: "Cultural", image: "projeto-04.jpg" },
+  { title: "Projeto urbano", category: "Urbanismo", image: "projeto-05.jpg" },
+  { title: "Interiores", category: "Interiores", image: "projeto-06.jpg" },
 ];
 
 const mediaItems = [
-  "Publicação / notícia 01",
-  "Publicação / notícia 02",
-  "Publicação / notícia 03",
-  "Publicação / notícia 04",
-  "Publicação / notícia 05",
-  "Publicação / notícia 06",
+  { title: "Publicação / notícia 01", image: "projeto-01.jpg" },
+  { title: "Publicação / notícia 02", image: "projeto-02.jpg" },
+  { title: "Publicação / notícia 03", image: "projeto-03.jpg" },
+  { title: "Publicação / notícia 04", image: "projeto-04.jpg" },
+  { title: "Publicação / notícia 05", image: "projeto-05.jpg" },
+  { title: "Publicação / notícia 06", image: "projeto-06.jpg" },
 ];
 
 const pageTitles = {
@@ -77,7 +77,7 @@ function Footer() {
   return (
     <footer className="site-footer">
       <span>© Sabino José Cunha Garcia</span>
-      <span>Sabino José Cunha Garcia</span>
+      <span>Fotos ilustrativas para demonstração</span>
     </footer>
   );
 }
@@ -95,16 +95,16 @@ function ImagePlaceholder({ children }) {
   return <div className="image-placeholder">{children}</div>;
 }
 
-function ProjectImage({ index, alt }) {
+function ArchitectureImage({ file, alt, fallback }) {
   const [failed, setFailed] = useState(false);
 
   if (failed) {
-    return <ImagePlaceholder>Imagem do projeto — substituir imagem</ImagePlaceholder>;
+    return <ImagePlaceholder>{fallback}</ImagePlaceholder>;
   }
 
   return (
     <img
-      src={`${import.meta.env.BASE_URL}assets/images/projeto-${String(index).padStart(2, "0")}.jpg`}
+      src={`${import.meta.env.BASE_URL}assets/images/${file}`}
       alt={alt}
       onError={() => setFailed(true)}
     />
@@ -114,10 +114,14 @@ function ProjectImage({ index, alt }) {
 function ProjectGrid() {
   return (
     <div className="project-grid">
-      {projects.map((project, index) => (
+      {projects.map((project) => (
         <article className="project-card" key={project.title}>
           <div className="project-thumb">
-            <ProjectImage index={index + 1} alt={project.title} />
+            <ArchitectureImage
+              file={project.image}
+              alt={`Imagem ilustrativa de ${project.title.toLowerCase()}`}
+              fallback="Imagem ilustrativa — substituir pela foto do projeto"
+            />
           </div>
           <div className="project-meta">
             <h3>{project.title}</h3>
@@ -136,9 +140,11 @@ function HomePage() {
         <div className="eyebrow">Sabino José Cunha Garcia · Arquitetura</div>
         <h1>Espaços que dialogam com o tempo, a paisagem e as pessoas.</h1>
         <div className="hero-image">
-          <ImagePlaceholder>
-            Imagem principal / projeto em destaque — substituir imagem
-          </ImagePlaceholder>
+          <ArchitectureImage
+            file="hero.jpg"
+            alt="Edifício contemporâneo de arquitetura moderna"
+            fallback="Imagem principal — substituir pela foto do projeto"
+          />
         </div>
       </section>
       <section className="section">
@@ -185,6 +191,15 @@ function OfficePage() {
           </p>
         </div>
       </section>
+      <section className="section">
+        <div className="hero-image">
+          <ArchitectureImage
+            file="sobre.jpg"
+            alt="Interior residencial contemporâneo com iluminação natural"
+            fallback="Imagem ilustrativa de arquitetura"
+          />
+        </div>
+      </section>
     </main>
   );
 }
@@ -196,13 +211,15 @@ function MediaPage() {
       <section className="section">
         <div className="editorial-grid">
           {mediaItems.map((item) => (
-            <article className="editorial-card" key={item}>
+            <article className="editorial-card" key={item.title}>
               <div className="project-thumb">
-                <ImagePlaceholder>
-                  Imagem da publicação — substituir imagem
-                </ImagePlaceholder>
+                <ArchitectureImage
+                  file={item.image}
+                  alt={`Imagem ilustrativa de arquitetura para ${item.title.toLowerCase()}`}
+                  fallback="Imagem da publicação — substituir imagem"
+                />
               </div>
-              <h3>{item}</h3>
+              <h3>{item.title}</h3>
               <p>Insira aqui o resumo, a fonte e a data da publicação.</p>
             </article>
           ))}
@@ -248,6 +265,15 @@ function ContactPage() {
               <a href="tel:+552122478837">(21) 2247-8837</a>
             </p>
           </div>
+        </div>
+      </section>
+      <section className="section">
+        <div className="contact-image">
+          <ArchitectureImage
+            file="contato.jpg"
+            alt="Detalhe de arquitetura contemporânea"
+            fallback="Imagem ilustrativa de arquitetura"
+          />
         </div>
       </section>
     </main>
