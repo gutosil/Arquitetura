@@ -1,5 +1,5 @@
 {
-  "name": "bernardes-arquitetura",
+  "name": "sabino-arquitetura",
   "version": "1.0.0",
   "private": true,
   "type": "module",
@@ -7,9 +7,9 @@
     "node": ">=20"
   },
   "scripts": {
-    "dev": "vite --host 127.0.0.1 --port 5173 --strictPort --open /projetos.html",
-    "build": "vite build",
-    "preview": "vite preview"
+    "dev": "vite --config js/vite.config.js --host 127.0.0.1 --port 5173 --strictPort --open /projetos.html",
+    "build": "vite --config js/vite.config.js build",
+    "preview": "vite --config js/vite.config.js preview"
   },
   "dependencies": {
     "react": "^18.3.1",

@@ -37,14 +37,49 @@ const navigation = [
 
 function Header({ darkMode, onToggleTheme }) {
   const [menuOpen, setMenuOpen] = useState(false);
+  const [headerHidden, setHeaderHidden] = useState(false);
   const location = useLocation();
 
   useEffect(() => {
     setMenuOpen(false);
   }, [location.pathname]);
 
+  useEffect(() => {
+    let lastScrollY = window.scrollY;
+
+    const handleScroll = () => {
+      const currentScrollY = window.scrollY;
+
+      if (currentScrollY <= 80) {
+        setHeaderHidden(false);
+      } else if (currentScrollY > lastScrollY + 6 && currentScrollY > 80 && !menuOpen) {
+        setHeaderHidden(true);
+      }
+
+      lastScrollY = currentScrollY;
+    };
+
+    const handleMouseMove = (event) => {
+      if (event.clientY <= 80) {
+        setHeaderHidden(false);
+      }
+    };
+
+    if (menuOpen) {
+      setHeaderHidden(false);
+    }
+
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    window.addEventListener("mousemove", handleMouseMove, { passive: true });
+
+    return () => {
+      window.removeEventListener("scroll", handleScroll);
+      window.removeEventListener("mousemove", handleMouseMove);
+    };
+  }, [menuOpen]);
+
   return (
-    <header className="site-header">
+    <header className={`site-header${headerHidden ? " header-hidden" : ""}`}>
       <Link className="brand" to="/index.html" aria-label="Sabino Arquitetura — início">
         SABINO
         <small>ARQUITETURA</small>
@@ -82,7 +117,7 @@ function Header({ darkMode, onToggleTheme }) {
                 <path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42" />
               </svg>
               <svg className="theme-icon theme-icon-moon" viewBox="0 0 24 24">
-                <path d="M20.2 15.8A8.5 8.5 0 0 1 8.2 3.8 8.5 8.5 0 1 0 20.2 15.8Z" />
+                <path d="M20.8 15.2A8.8 8.8 0 0 1 8.8 3.2a8.8 8.8 0 1 0 12 12Z" />
               </svg>
             </span>
           </span>

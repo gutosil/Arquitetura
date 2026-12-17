@@ -42,10 +42,15 @@ Como usar:
 2. Na pasta do projeto, execute npm install.
 3. Execute npm run dev e abra o endereço local indicado pelo Vite.
 4. Edite css/style.css para alterar cores, fontes, espaçamentos e layout.
-5. Coloque suas imagens em assets/images e mantenha os nomes dos arquivos usados pelo site.
+5. Coloque suas imagens em public/assets/images e mantenha os nomes dos arquivos usados pelo site.
 
-Páginas:
-index.html, projetos.html, escritorio.html, midia.html e contato.html.
+Estrutura principal:
+- `html/`: páginas HTML do projeto.
+- `js/`: código JavaScript/React e configuração do Vite.
+- `css/`: estilos.
+- `public/assets/images/`: imagens públicas.
+
+Páginas em `html/`: index.html, projetos.html, escritorio.html, midia.html e contato.html.
 
 As imagens são espaços reservados. Substitua os arquivos e os textos de exemplo pelo conteúdo que você tiver.
 A fonte do Google Fonts depende de conexão com a internet; há fontes alternativas no CSS.
