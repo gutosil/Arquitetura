@@ -35,7 +35,7 @@ const navigation = [
   { to: "/contato.html", label: "Contato" },
 ];
 
-function Header() {
+function Header({ darkMode, onToggleTheme }) {
   const [menuOpen, setMenuOpen] = useState(false);
   const location = useLocation();
 
@@ -68,6 +68,25 @@ function Header() {
             {label}
           </NavLink>
         ))}
+        <button
+          className={`theme-toggle${darkMode ? " dark-active" : ""}`}
+          type="button"
+          aria-pressed={darkMode}
+          aria-label={darkMode ? "Ativar modo claro" : "Ativar modo escuro"}
+          onClick={onToggleTheme}
+        >
+          <span className="theme-toggle-track" aria-hidden="true">
+            <span className="theme-toggle-image">
+              <svg className="theme-icon theme-icon-sun" viewBox="0 0 24 24">
+                <circle cx="12" cy="12" r="4" />
+                <path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42" />
+              </svg>
+              <svg className="theme-icon theme-icon-moon" viewBox="0 0 24 24">
+                <path d="M20.2 15.8A8.5 8.5 0 0 1 8.2 3.8 8.5 8.5 0 1 0 20.2 15.8Z" />
+              </svg>
+            </span>
+          </span>
+        </button>
       </nav>
     </header>
   );
@@ -116,16 +135,22 @@ function ProjectGrid() {
     <div className="project-grid">
       {projects.map((project) => (
         <article className="project-card" key={project.title}>
-          <div className="project-thumb">
-            <ArchitectureImage
-              file={project.image}
-              alt={`Imagem ilustrativa de ${project.title.toLowerCase()}`}
-              fallback="Imagem ilustrativa — substituir pela foto do projeto"
-            />
-          </div>
-          <div className="project-meta">
-            <h3>{project.title}</h3>
-            <span>{project.category}</span>
+          <div className="project-card-inner">
+            <div className="card">
+              <ArchitectureImage
+                file={project.image}
+                alt={`Imagem ilustrativa de ${project.title.toLowerCase()}`}
+                fallback="Imagem ilustrativa — substituir pela foto do projeto"
+              />
+              <div className="card-info">
+                <h3>{project.title}</h3>
+                <p>{project.category}</p>
+              </div>
+            </div>
+            <div className="project-meta">
+              <h3>{project.title}</h3>
+              <span>{project.category}</span>
+            </div>
           </div>
         </article>
       ))}
@@ -212,15 +237,23 @@ function MediaPage() {
         <div className="editorial-grid">
           {mediaItems.map((item) => (
             <article className="editorial-card" key={item.title}>
-              <div className="project-thumb">
-                <ArchitectureImage
-                  file={item.image}
-                  alt={`Imagem ilustrativa de arquitetura para ${item.title.toLowerCase()}`}
-                  fallback="Imagem da publicação — substituir imagem"
-                />
+              <div className="editorial-card-inner">
+                <div className="card">
+                  <ArchitectureImage
+                    file={item.image}
+                    alt={`Imagem ilustrativa de arquitetura para ${item.title.toLowerCase()}`}
+                    fallback="Imagem da publicação — substituir imagem"
+                  />
+                  <div className="card-info">
+                    <h3>{item.title}</h3>
+                    <p>Insira aqui o resumo, a fonte e a data da publicação.</p>
+                  </div>
+                </div>
+                <div className="editorial-meta">
+                  <h3>{item.title}</h3>
+                  <p>Insira aqui o resumo, a fonte e a data da publicação.</p>
+                </div>
               </div>
-              <h3>{item.title}</h3>
-              <p>Insira aqui o resumo, a fonte e a data da publicação.</p>
             </article>
           ))}
         </div>
@@ -282,14 +315,26 @@ function ContactPage() {
 
 function App() {
   const location = useLocation();
+  const [darkMode, setDarkMode] = useState(
+    () => window.localStorage.getItem("sabino-theme") !== "light",
+  );
 
   useEffect(() => {
     document.title = pageTitles[location.pathname] ?? "Sabino Arquitetura";
   }, [location.pathname]);
 
+  useEffect(() => {
+    const theme = darkMode ? "dark" : "light";
+    document.documentElement.dataset.theme = theme;
+    window.localStorage.setItem("sabino-theme", theme);
+  }, [darkMode]);
+
   return (
     <>
-      <Header />
+      <Header
+        darkMode={darkMode}
+        onToggleTheme={() => setDarkMode((enabled) => !enabled)}
+      />
       <Routes>
         <Route path="/" element={<HomePage />} />
         <Route path="/index.html" element={<HomePage />} />

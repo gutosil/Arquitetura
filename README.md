@@ -16,6 +16,7 @@ npm run dev
 
 O Vite exibirá o endereço local do site. As páginas disponíveis incluem
 `/projetos.html`, `/escritorio.html`, `/midia.html` e `/contato.html`.
+O comando de desenvolvimento abre diretamente `/projetos.html` na porta 5173.
 
 As fotos de demonstração ficam em `public/assets/images/`. São imagens
 ilustrativas de arquitetura e interiores, não necessariamente obras do Sabino.
